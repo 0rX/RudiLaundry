@@ -35,9 +35,6 @@ jobs:
       - name: Build production files
         run: npm run build
 
-      - name: Install SFTP deploy client
-        run: sudo apt-get update && sudo apt-get install -y lftp
-
       - name: Trust Niagahoster SSH host
         env:
           SSH_HOST: ${{ secrets.SSH_HOST }}
@@ -57,6 +54,30 @@ jobs:
           chmod 600 ~/.ssh/known_hosts
           ssh-keygen -l -f ~/.ssh/known_hosts
 
+      - name: Test SSH connection
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+          SSH_USERNAME: ${{ secrets.SSH_USERNAME }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_REMOTE_DIR: ${{ secrets.SSH_REMOTE_DIR }}
+        run: |
+          set -euo pipefail
+
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/niagahoster_deploy_key
+          chmod 600 ~/.ssh/niagahoster_deploy_key
+
+          ssh \
+            -i "$HOME/.ssh/niagahoster_deploy_key" \
+            -o BatchMode=yes \
+            -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile="$HOME/.ssh/known_hosts" \
+            -p "${SSH_PORT:-22}" \
+            "$SSH_USERNAME@$SSH_HOST" \
+            "pwd && command -v tar && mkdir -p '${SSH_REMOTE_DIR:-public_html}'"
+
       - name: Upload dist to Niagahoster over SSH
         env:
           SSH_HOST: ${{ secrets.SSH_HOST }}
@@ -71,10 +92,19 @@ jobs:
           printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/niagahoster_deploy_key
           chmod 600 ~/.ssh/niagahoster_deploy_key
 
-          lftp -u "$SSH_USERNAME," "sftp://$SSH_HOST" <<EOF
-          set sftp:connect-program "ssh -a -x -i $HOME/.ssh/niagahoster_deploy_key -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts -p ${SSH_PORT:-22}"
-          set net:max-retries 2
-          set net:timeout 30
-          mirror --reverse --delete --verbose --exclude-glob .htaccess --exclude-glob cgi-bin/** ./dist/ "${SSH_REMOTE_DIR:-/public_html/}"
-          bye
-          EOF
+          tar -C ./dist -czf - . | ssh \
+            -i "$HOME/.ssh/niagahoster_deploy_key" \
+            -o BatchMode=yes \
+            -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile="$HOME/.ssh/known_hosts" \
+            -p "${SSH_PORT:-22}" \
+            "$SSH_USERNAME@$SSH_HOST" \
+            "set -e;
+             DEPLOY_DIR='${SSH_REMOTE_DIR:-public_html}';
+             mkdir -p \"\$DEPLOY_DIR\";
+             find \"\$DEPLOY_DIR\" -mindepth 1 -maxdepth 1 \
+               ! -name '.htaccess' \
+               ! -name 'cgi-bin' \
+               -exec rm -rf {} +;
+             tar -xzf - -C \"\$DEPLOY_DIR\""
