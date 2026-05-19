@@ -86,4 +86,6 @@ jobs:
                ! -name '.htaccess' \
                ! -name 'cgi-bin' \
                -exec rm -rf {} +;
-             tar -xzf - -C \"\$DEPLOY_DIR\""
+             tar -xzf - -C \"\$DEPLOY_DIR\";
+             find \"\$DEPLOY_DIR\" -type d -exec chmod 755 {} +;
+             find \"\$DEPLOY_DIR\" -type f -exec chmod 644 {} +"
