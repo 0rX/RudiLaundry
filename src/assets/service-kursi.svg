@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" role="img" aria-labelledby="title desc">
+  <title id="title">Ilustrasi cuci kursi</title>
+  <desc id="desc">Kursi kantor dibersihkan dari noda dan debu.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f1fcff"/><stop offset="1" stop-color="#def5f2"/></linearGradient>
+    <linearGradient id="chair" x1="0" x2="1"><stop stop-color="#0ea0a8"/><stop offset="1" stop-color="#086475"/></linearGradient>
+  </defs>
+  <rect width="900" height="620" rx="36" fill="url(#bg)"/>
+  <path d="M0 489c167-71 307-76 421-13 131 73 291 69 479-13v157H0z" fill="#c4ebe5"/>
+  <rect x="286" y="142" width="280" height="240" rx="58" fill="url(#chair)"/>
+  <rect x="248" y="315" width="356" height="132" rx="54" fill="#0b7787"/>
+  <path d="M426 445v76M329 535l97-45 98 45" stroke="#263b3f" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="329" cy="546" r="20" fill="#263b3f"/><circle cx="524" cy="546" r="20" fill="#263b3f"/>
+  <g transform="translate(574 104)">
+    <circle cx="56" cy="42" r="30" fill="#263b3f"/>
+    <path d="M18 112c14-49 81-49 102 0l19 82H0z" fill="#ffcf54"/>
+    <path d="M28 151l-76 57" stroke="#263b3f" stroke-width="17" stroke-linecap="round"/>
+    <path d="M-47 210l-120 96" stroke="#087284" stroke-width="17" stroke-linecap="round"/>
+    <circle cx="-180" cy="316" r="24" fill="#fff" stroke="#087284" stroke-width="8"/>
+  </g>
+  <path d="M326 197h195M309 252h230M303 367h246" stroke="#8fe0df" stroke-width="11" stroke-linecap="round"/>
+  <g fill="#fff" opacity=".9"><circle cx="206" cy="170" r="12"/><circle cx="169" cy="229" r="8"/><circle cx="705" cy="303" r="14"/></g>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" role="img" aria-labelledby="title desc">
+  <title id="title">Ilustrasi cuci jok mobil</title>
+  <desc id="desc">Interior mobil dan jok dibersihkan.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#eafaff"/><stop offset="1" stop-color="#e8f7ed"/></linearGradient>
+    <linearGradient id="car" x1="0" x2="1"><stop stop-color="#0b6f80"/><stop offset="1" stop-color="#0fa3a8"/></linearGradient>
+  </defs>
+  <rect width="900" height="620" rx="36" fill="url(#bg)"/>
+  <path d="M87 404c136-44 252-42 348 7 128 66 260 60 398-18v227H87z" fill="#c8e9e6"/>
+  <path d="M130 336c33-91 92-143 179-157h248c88 7 148 58 181 157l33 95H97z" fill="url(#car)"/>
+  <path d="M292 212h249c52 10 89 45 112 104H190c23-57 57-92 102-104z" fill="#dff8fb"/>
+  <rect x="242" y="286" width="140" height="170" rx="34" fill="#f2e8da" stroke="#d2c2af" stroke-width="7"/>
+  <rect x="468" y="286" width="140" height="170" rx="34" fill="#f2e8da" stroke="#d2c2af" stroke-width="7"/>
+  <path d="M97 429h674" stroke="#263b3f" stroke-width="24" stroke-linecap="round"/>
+  <circle cx="220" cy="450" r="46" fill="#263b3f"/><circle cx="648" cy="450" r="46" fill="#263b3f"/>
+  <circle cx="220" cy="450" r="18" fill="#fff"/><circle cx="648" cy="450" r="18" fill="#fff"/>
+  <g transform="translate(590 136)">
+    <circle cx="55" cy="42" r="31" fill="#263b3f"/>
+    <path d="M20 115c10-52 82-52 96 0l18 78H0z" fill="#ffcf54"/>
+    <path d="M30 150l-74 55" stroke="#263b3f" stroke-width="18" stroke-linecap="round"/>
+    <path d="M-42 208l-87 75" stroke="#087284" stroke-width="18" stroke-linecap="round"/>
+    <rect x="-157" y="263" width="80" height="50" rx="16" fill="#fff" stroke="#087284" stroke-width="8"/>
+  </g>
+  <path d="M200 162c-22 6-39 19-52 39M739 198c-18-28-41-43-70-47" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".9"/>
+</svg>

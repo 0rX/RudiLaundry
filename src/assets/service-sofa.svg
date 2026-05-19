@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" role="img" aria-labelledby="title desc">
+  <title id="title">Ilustrasi cuci sofa</title>
+  <desc id="desc">Sofa dibersihkan dengan vacuum extractor.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f0fcff"/><stop offset="1" stop-color="#e0f6ef"/></linearGradient>
+    <linearGradient id="seat" x1="0" x2="1"><stop stop-color="#63c5c7"/><stop offset="1" stop-color="#087284"/></linearGradient>
+  </defs>
+  <rect width="900" height="620" rx="36" fill="url(#bg)"/>
+  <path d="M0 475c162-58 324-47 487 33 113 56 248 57 413-2v114H0z" fill="#b7e5df"/>
+  <rect x="122" y="233" width="580" height="195" rx="45" fill="url(#seat)"/>
+  <rect x="154" y="171" width="190" height="150" rx="36" fill="#aee5df"/>
+  <rect x="354" y="171" width="190" height="150" rx="36" fill="#8bd8d7"/>
+  <rect x="554" y="190" width="122" height="137" rx="36" fill="#67c7c8"/>
+  <rect x="86" y="304" width="96" height="145" rx="36" fill="#087284"/>
+  <rect x="650" y="304" width="96" height="145" rx="36" fill="#076475"/>
+  <rect x="180" y="408" width="470" height="55" rx="24" fill="#064f5a"/>
+  <circle cx="174" cy="485" r="24" fill="#263b3f"/>
+  <circle cx="646" cy="485" r="24" fill="#263b3f"/>
+  <g transform="translate(624 88)">
+    <circle cx="51" cy="42" r="30" fill="#263b3f"/>
+    <path d="M14 112c13-48 79-49 103 0l17 78H0z" fill="#ffcf54"/>
+    <path d="M35 145l-90 54" stroke="#263b3f" stroke-width="17" stroke-linecap="round"/>
+    <path d="M91 146l39 65" stroke="#263b3f" stroke-width="17" stroke-linecap="round"/>
+    <path d="M-45 200l-105 72" stroke="#087284" stroke-width="17" stroke-linecap="round"/>
+    <rect x="-176" y="254" width="91" height="42" rx="18" fill="#fff" stroke="#087284" stroke-width="8"/>
+  </g>
+  <g fill="#fff" opacity=".95">
+    <circle cx="315" cy="132" r="11"/><circle cx="274" cy="107" r="7"/><circle cx="229" cy="137" r="15"/>
+    <circle cx="759" cy="297" r="12"/><circle cx="796" cy="331" r="8"/>
+  </g>
+</svg>

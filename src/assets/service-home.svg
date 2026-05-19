@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" role="img" aria-labelledby="title desc">
+  <title id="title">Ilustrasi home deep cleaning</title>
+  <desc id="desc">Rumah dibersihkan oleh tim cleaning.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#effcff"/><stop offset="1" stop-color="#e4f8ed"/></linearGradient>
+    <linearGradient id="wall" x1="0" x2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#e8f7f7"/></linearGradient>
+  </defs>
+  <rect width="900" height="620" rx="36" fill="url(#bg)"/>
+  <rect x="106" y="151" width="690" height="338" rx="40" fill="url(#wall)" stroke="#d6e7e8" stroke-width="8"/>
+  <path d="M180 207l270-108 270 108" fill="none" stroke="#087284" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="248" y="275" width="124" height="214" rx="24" fill="#ffcf54"/>
+  <rect x="440" y="265" width="210" height="126" rx="28" fill="#bde9e6"/>
+  <path d="M462 328h166" stroke="#087284" stroke-width="12" stroke-linecap="round"/>
+  <g transform="translate(623 282)">
+    <circle cx="48" cy="32" r="27" fill="#263b3f"/>
+    <path d="M12 94c11-43 71-44 91 0l17 70H0z" fill="#0b8797"/>
+    <path d="M30 123l-70 55" stroke="#263b3f" stroke-width="15" stroke-linecap="round"/>
+    <path d="M-42 180l-108 61" stroke="#087284" stroke-width="15" stroke-linecap="round"/>
+    <rect x="-170" y="231" width="86" height="34" rx="17" fill="#fff" stroke="#087284" stroke-width="8"/>
+  </g>
+  <g fill="#fff" opacity=".9"><circle cx="178" cy="386" r="16"/><circle cx="206" cy="423" r="9"/><circle cx="738" cy="160" r="12"/></g>
+</svg>

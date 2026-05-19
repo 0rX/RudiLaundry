@@ -1,26 +1,36 @@
 import {
+  Armchair,
   ArrowRight,
-  Baby,
   BadgeCheck,
+  BedDouble,
+  BrushCleaning,
   Building2,
+  CarFront,
   Check,
   ChevronDown,
   Clock3,
+  House,
   MapPin,
   MessageCircle,
-  PackageCheck,
   Phone,
-  Shirt,
-  ShieldCheck,
+  Sofa,
   Sparkles,
+  SprayCan,
   Star,
   Truck,
-  WashingMachine,
 } from 'lucide-react'
 import { divIcon } from 'leaflet'
 import { MapContainer, Marker, Popup, TileLayer, ZoomControl } from 'react-leaflet'
 import 'leaflet/dist/leaflet.css'
+import serviceHome from './assets/service-cartoon-home.jpg'
+import serviceJokMobil from './assets/service-cartoon-jok-mobil.jpg'
+import serviceKarpet from './assets/service-cartoon-karpet.jpg'
+import serviceKasur from './assets/service-cartoon-kasur.jpg'
+import serviceKursi from './assets/service-cartoon-kursi.jpg'
+import serviceSofa from './assets/service-cartoon-sofa.jpg'
 import './App.css'
+
+const businessName = 'Rudi CleanCare'
 
 const navItems = [
   ['Tentang', '#tentang'],
@@ -31,87 +41,129 @@ const navItems = [
 ]
 
 const stats = [
-  ['8+', 'tahun melayani'],
-  ['24 jam', 'estimasi reguler'],
+  ['6+', 'tim lapangan'],
+  ['Same day', 'jadwal tersedia'],
   ['4.9/5', 'rating pelanggan'],
-  ['6 area', 'jemput antar'],
+  ['6 area', 'Jakarta Timur'],
 ]
 
 const services = [
   {
-    icon: WashingMachine,
-    title: 'Laundry Kiloan',
-    text: 'Cuci, kering, lipat, dan setrika untuk pakaian harian keluarga atau kos.',
+    icon: BedDouble,
+    title: 'Cuci Kasur',
+    image: serviceKasur,
+    price: 'Mulai Rp150.000',
+    badges: ['Anti tungau', 'Deep extraction', 'Deodorizing'],
+    text: 'Deep vacuum, shampoo extraction, dan drying untuk mengangkat debu, tungau, noda, dan bau lembap.',
+    detailTitle: 'Kasur bersih itu bukan cuma soal noda hilang, tapi tidur yang terasa lebih lega.',
+    detailText:
+      'Kasur menyimpan debu halus, keringat, tungau, dan bau yang sering tidak terlihat. Tim kami membersihkan permukaan dan lapisan atas kasur dengan vacuum tungau, shampoo lembut, extraction, lalu deodorizer agar kasur kembali nyaman dipakai.',
+    points: ['Cocok untuk spring bed, topper, dan kasur anak', 'Membantu mengurangi bau lembap dan debu halus', 'Dikerjakan di rumah tanpa perlu angkut kasur'],
   },
   {
-    icon: Shirt,
-    title: 'Laundry Satuan',
-    text: 'Perawatan khusus untuk jas, gaun, batik, kebaya, dan pakaian premium.',
+    icon: Sofa,
+    title: 'Cuci Sofa',
+    image: serviceSofa,
+    price: 'Mulai Rp120.000',
+    badges: ['Bebas bau apek', 'Spot cleaning', 'Aman untuk kain'],
+    text: 'Perawatan sofa kain, suede, dan kulit sintetis dengan treatment sesuai bahan dan tingkat noda.',
+    detailTitle: 'Sofa sering jadi pusat rumah, jadi wajar kalau paling cepat kusam.',
+    detailText:
+      'Kami membersihkan sofa berdasarkan jenis bahan dan kondisi noda. Area dudukan, sandaran, sela lipatan, dan bagian yang sering tersentuh diproses lebih detail supaya sofa terlihat lebih cerah dan terasa lebih segar.',
+    points: ['Treatment untuk sofa kain dan kulit sintetis', 'Spot cleaning untuk noda harian', 'Aman untuk ruang keluarga, kantor, dan ruang tunggu'],
   },
   {
-    icon: Baby,
-    title: 'Perlengkapan Bayi',
-    text: 'Deterjen lembut, proses higienis, dan pemisahan cucian untuk si kecil.',
+    icon: CarFront,
+    title: 'Cuci Jok Mobil',
+    image: serviceJokMobil,
+    price: 'Mulai Rp250.000',
+    badges: ['Interior segar', 'Karpet dasar', 'Bebas lembap'],
+    text: 'Pembersihan jok, karpet dasar, plafon, dan interior mobil agar kabin kembali segar.',
+    detailTitle: 'Kalau kabin mulai apek, perjalanan pendek pun terasa kurang enak.',
+    detailText:
+      'Layanan interior mobil fokus pada jok, karpet dasar, sela kursi, dan area yang sering menyimpan bau. Tim membawa alat portable sehingga pengerjaan bisa dilakukan di rumah atau kantor selama tersedia area parkir.',
+    points: ['Untuk jok fabric, semi kulit, dan karpet dasar', 'Membantu mengangkat bau makanan dan lembap', 'Cocok sebelum jual mobil atau perjalanan jauh'],
   },
   {
-    icon: Sparkles,
-    title: 'Karpet & Gordyn',
-    text: 'Pembersihan tekstil besar agar bebas debu, bau apek, dan noda membandel.',
+    icon: Armchair,
+    title: 'Cuci Kursi',
+    image: serviceKursi,
+    price: 'Mulai Rp25.000/kursi',
+    badges: ['Kursi kantor', 'Kursi makan', 'Order banyak'],
+    text: 'Cocok untuk kursi kantor, kursi makan, kursi tunggu, dan furniture berlapis kain.',
+    detailTitle: 'Kursi yang terlihat biasa saja sering menyimpan debu di bagian yang paling sering dipakai.',
+    detailText:
+      'Kami membersihkan kursi satuan maupun jumlah banyak untuk rumah, kantor, cafe, atau ruang tunggu. Prosesnya dibuat efisien agar banyak kursi bisa selesai tanpa mengganggu operasional terlalu lama.',
+    points: ['Bisa untuk order rumah atau kantor', 'Pengerjaan rapi untuk kursi berlapis kain', 'Tersedia estimasi khusus untuk jumlah banyak'],
   },
   {
-    icon: ShieldCheck,
-    title: 'Dry Cleaning',
-    text: 'Solusi aman untuk bahan sensitif yang butuh penanganan tanpa air berlebih.',
+    icon: House,
+    title: 'Home Deep Cleaning',
+    image: serviceHome,
+    price: 'Mulai Rp350.000',
+    badges: ['Rumah & apartemen', 'Pasca renovasi', 'Tim lengkap'],
+    text: 'Bersih menyeluruh untuk kamar, ruang keluarga, dapur, kamar mandi, dan area padat aktivitas.',
+    detailTitle: 'Untuk rumah yang sudah lama ingin dibereskan, tapi selalu kalah oleh jadwal.',
+    detailText:
+      'Home deep cleaning membantu membersihkan area yang sering tertunda: sudut ruangan, permukaan berdebu, kamar mandi, dapur, dan area keluarga. Tim datang dengan pembagian kerja agar proses lebih cepat dan hasilnya terasa menyeluruh.',
+    points: ['Cocok setelah renovasi ringan, pindahan, atau acara keluarga', 'Area kerja disepakati sebelum mulai', 'Bisa digabung dengan cuci sofa atau kasur'],
   },
   {
-    icon: PackageCheck,
-    title: 'Sepatu & Boneka',
-    text: 'Cuci detail untuk benda favorit yang sering dipakai dan mudah menyimpan bau.',
+    icon: BrushCleaning,
+    title: 'Cuci Karpet',
+    image: serviceKarpet,
+    price: 'Mulai Rp15.000/m2',
+    badges: ['Rumah & kantor', 'Karpet masjid', 'Extraction'],
+    text: 'Pembersihan karpet rumah, kantor, dan musholla dengan proses sikat, ekstraksi, dan deodorizing.',
+    detailTitle: 'Karpet bersih membuat ruangan langsung terasa lebih ringan.',
+    detailText:
+      'Karpet yang sering diinjak cepat menyimpan debu, rambut, dan bau. Kami menyesuaikan proses dengan ukuran dan bahan karpet, lalu memakai extraction untuk membantu mengangkat sisa air dan kotoran.',
+    points: ['Untuk karpet rumah, kantor, musholla, dan ruang anak', 'Brushing dan extraction sesuai bahan', 'Estimasi harga berdasarkan ukuran dan kondisi'],
   },
 ]
 
 const process = [
-  ['Booking', 'Kirim alamat, jumlah cucian, dan jadwal jemput lewat WhatsApp.'],
-  ['Jemput', 'Kurir menimbang, mencatat item, lalu memberi estimasi selesai.'],
-  ['Proses', 'Cucian dipisah, dicuci, dikeringkan, disetrika, dan dikemas rapi.'],
-  ['Antar', 'Pesanan diantar kembali dengan nota digital dan status pembayaran.'],
+  ['Booking', 'Kirim foto item, alamat, dan jadwal kunjungan lewat WhatsApp.'],
+  ['Survey cepat', 'Admin memberi estimasi harga, durasi kerja, dan kebutuhan teknisi.'],
+  ['Eksekusi', 'Tim datang membawa mesin, chemical aman, dan pelindung area kerja.'],
+  ['Finishing', 'Item dicek ulang, diberi deodorizer, lalu area kerja dirapikan kembali.'],
 ]
 
 const prices = [
   {
-    name: 'Reguler',
-    price: 'Rp8.000/kg',
-    time: '2 hari',
-    features: ['Cuci kering lipat', 'Setrika rapi', 'Parfum pilihan'],
+    name: 'Kasur & Sofa',
+    price: 'Mulai Rp150.000',
+    time: '60-120 menit',
+    features: ['Vacuum tungau', 'Shampoo extraction', 'Deodorizer ringan'],
   },
   {
-    name: 'Express',
-    price: 'Rp14.000/kg',
-    time: '24 jam',
+    name: 'Home Visit',
+    price: 'Mulai Rp350.000',
+    time: '2-4 jam',
     featured: true,
-    features: ['Prioritas proses', 'Packing premium', 'Update status cepat'],
+    features: ['Tim datang ke lokasi', 'Peralatan lengkap', 'Prioritas jadwal harian'],
   },
   {
-    name: 'Satuan',
-    price: 'Mulai Rp15.000',
-    time: 'Sesuai item',
-    features: ['Pemisahan bahan', 'Spot treatment', 'Inspeksi sebelum kirim'],
+    name: 'Interior Mobil',
+    price: 'Mulai Rp250.000',
+    time: '90-180 menit',
+    features: ['Jok dan karpet dasar', 'Spot stain treatment', 'Kabin lebih segar'],
   },
 ]
 
 const guarantees = [
-  ['Satu pelanggan satu mesin', 'Cucian tidak dicampur dengan pesanan lain.'],
-  ['Kontrol noda awal', 'Tim mengecek area rawan noda sebelum masuk proses.'],
-  ['Packing tersegel', 'Pakaian kembali dalam kemasan bersih dan mudah disimpan.'],
+  ['Chemical aman keluarga', 'Produk pembersih dipilih agar nyaman untuk rumah dengan anak dan hewan peliharaan.'],
+  ['Mesin ekstraksi profesional', 'Kotoran, sisa shampoo, dan cairan diangkat dengan mesin wet and dry extraction.'],
+  ['Teknisi datang rapi', 'Tim membawa perlengkapan, menjaga area kerja, dan membersihkan sisa proses sebelum pulang.'],
 ]
 
 const branches = [
-  { name: 'Matraman', address: 'Jl. Matraman Raya', position: [-6.2048, 106.8622] },
-  { name: 'Rawamangun', address: 'Jl. Balai Pustaka', position: [-6.1936, 106.8841] },
-  { name: 'Jatinegara', address: 'Jl. Bekasi Barat', position: [-6.2214, 106.8714] },
-  { name: 'Duren Sawit', address: 'Jl. Radin Inten II', position: [-6.2367, 106.9147] },
-  { name: 'Cakung', address: 'Jl. Raya Penggilingan', position: [-6.1847, 106.9472] },
-  { name: 'Cipayung', address: 'Jl. Bambu Apus', position: [-6.3195, 106.9021] },
+  { name: 'Matraman', address: 'Base teknisi Matraman', position: [-6.2048, 106.8622] },
+  { name: 'Rawamangun', address: 'Base teknisi Rawamangun', position: [-6.1936, 106.8841] },
+  { name: 'Jatinegara', address: 'Base teknisi Jatinegara', position: [-6.2214, 106.8714] },
+  { name: 'Duren Sawit', address: 'Base teknisi Duren Sawit', position: [-6.2367, 106.9147] },
+  { name: 'Cakung', address: 'Base teknisi Cakung', position: [-6.1847, 106.9472] },
+  { name: 'Cipayung', address: 'Base teknisi Cipayung', position: [-6.3195, 106.9021] },
 ]
 
 const createBranchIcon = (index) =>
@@ -126,41 +178,41 @@ const createBranchIcon = (index) =>
 const testimonials = [
   {
     name: 'Maya A.',
-    role: 'Ibu rumah tangga',
+    role: 'Pelanggan rumah tangga',
     quote:
-      'Jemputnya tepat waktu dan baju anak-anak selalu wangi bersih. Sangat membantu saat minggu padat.',
+      'Kasur anak dibersihkan di rumah, hasilnya wangi dan tidak lembap. Timnya rapi, datang sesuai jadwal.',
   },
   {
     name: 'Reza P.',
-    role: 'Karyawan',
+    role: 'Pemilik mobil harian',
     quote:
-      'Pakai express untuk kemeja kerja, hasil setrikanya rapi dan bisa selesai sebelum malam.',
+      'Jok mobil yang bau apek jadi segar lagi. Prosesnya jelas dari awal, harga sesuai estimasi.',
   },
   {
     name: 'Nadia K.',
-    role: 'Pemilik kos',
+    role: 'Pengelola kantor',
     quote:
-      'Respons admin cepat, kurir sopan, dan nota digitalnya jelas. Anak kos jadi gampang pesan.',
+      'Sofa ruang tunggu kantor terlihat jauh lebih bersih. Admin cepat balas dan teknisi bawa alat lengkap.',
   },
 ]
 
 const faqs = [
-  ['Apakah bisa jemput antar?', 'Bisa. Jadwal jemput antar tersedia setiap hari sesuai area layanan.'],
-  ['Berapa minimal order?', 'Minimal 3 kg untuk layanan kiloan jemput antar. Di bawah itu tetap bisa diproses dengan biaya minimum.'],
-  ['Bagaimana jika ada pakaian khusus?', 'Beritahu admin saat booking. Tim akan memberi rekomendasi proses terbaik sebelum cucian dikerjakan.'],
+  ['Apakah teknisi datang ke rumah?', 'Ya. Layanan ini berbasis panggilan, jadi tim datang ke rumah, kantor, apartemen, atau lokasi mobil Anda.'],
+  ['Apakah kasur atau sofa langsung kering?', 'Tingkat kering tergantung bahan dan sirkulasi udara. Umumnya item terasa lembap ringan dan perlu dianginkan beberapa jam.'],
+  ['Apakah harga bisa berubah?', 'Bisa jika ukuran, bahan, atau kondisi noda berbeda dari foto awal. Admin akan konfirmasi sebelum pekerjaan dimulai.'],
 ]
 
 function App() {
   return (
     <div className="site-shell">
       <header className="site-header">
-        <a className="brand" href="#home" aria-label="Rudi Laundry home">
+        <a className="brand" href="#home" aria-label={`${businessName} home`}>
           <span className="brand-mark">
-            <WashingMachine size={22} strokeWidth={2.4} />
+            <SprayCan size={22} strokeWidth={2.4} />
           </span>
           <span>
-            <strong>Rudi Laundry</strong>
-            <small>Clean care studio</small>
+            <strong>{businessName}</strong>
+            <small>On-call cleaning service</small>
           </span>
         </a>
         <nav aria-label="Navigasi utama">
@@ -179,16 +231,16 @@ function App() {
       <main>
         <section className="hero" id="home">
           <div className="hero-content">
-            <p className="eyebrow">Laundry kiloan dan satuan dengan jemput antar</p>
-            <h1>Cucian bersih, rapi, dan kembali tepat saat dibutuhkan.</h1>
+            <p className="eyebrow">Cleaning service panggilan untuk rumah, kantor, dan mobil</p>
+            <h1>Kasur, sofa, jok mobil, dan karpet kembali bersih tanpa repot.</h1>
             <p className="hero-copy">
-              Rudi Laundry membantu keluarga, pekerja, dan pemilik kos mengurus cucian harian dengan proses higienis,
-              admin responsif, dan kurir yang siap datang ke alamatmu.
+              {businessName} mengirim teknisi berpengalaman langsung ke lokasi Anda dengan mesin ekstraksi, vacuum
+              tungau, dan treatment noda untuk furniture serta interior yang lebih segar.
             </p>
             <div className="hero-actions">
               <a className="primary-button" href="https://wa.me/6281234567890" target="_blank" rel="noreferrer">
                 <MessageCircle size={20} />
-                Pesan jemput
+                Booking teknisi
               </a>
               <a className="ghost-button" href="#layanan">
                 Lihat layanan
@@ -199,20 +251,20 @@ function App() {
           <div className="hero-panel" aria-label="Ringkasan layanan">
             <span>
               <Truck size={18} />
-              Jemput antar harian
+              Datang ke lokasi
             </span>
             <span>
               <Clock3 size={18} />
-              Express 24 jam
+              Jadwal same day
             </span>
             <span>
               <BadgeCheck size={18} />
-              Nota digital
+              Teknisi terlatih
             </span>
           </div>
         </section>
 
-        <section className="stats-strip" aria-label="Statistik Rudi Laundry">
+        <section className="stats-strip" aria-label={`Statistik ${businessName}`}>
           {stats.map(([value, label]) => (
             <div key={label}>
               <strong>{value}</strong>
@@ -225,11 +277,11 @@ function App() {
           <div className="section-kicker">Tentang kami</div>
           <div className="split-layout">
             <div>
-              <h2>Laundry terdekat yang dibuat untuk rutinitas padat.</h2>
+              <h2>Tim cleaning panggilan untuk item besar yang sulit dibersihkan sendiri.</h2>
               <p>
-                Kami menggabungkan standar outlet profesional dengan layanan rumahan yang hangat. Setiap pesanan
-                dicatat, dipisah, dan diproses mengikuti instruksi pelanggan supaya pakaian tetap aman sampai kembali
-                ke lemari.
+                Kami fokus pada pembersihan kasur, sofa, karpet, kursi, dan interior mobil di lokasi pelanggan. Setiap
+                pekerjaan diawali pengecekan bahan, kondisi noda, dan area kerja agar proses aman, efektif, dan tidak
+                mengganggu aktivitas rumah.
               </p>
               <div className="guarantee-list">
                 {guarantees.map(([title, text]) => (
@@ -245,46 +297,67 @@ function App() {
             </div>
             <figure className="image-feature">
               <img
-                src="https://images.pexels.com/photos/4049148/pexels-photo-4049148.jpeg?auto=compress&cs=tinysrgb&w=1200"
-                alt="Tumpukan pakaian bersih yang sudah dilipat"
+                src="https://images.pexels.com/photos/4107284/pexels-photo-4107284.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                alt="Teknisi membersihkan sofa dengan alat vacuum"
               />
               <figcaption>
                 <Sparkles size={17} />
-                Dipilah, dicuci, disetrika, dan dikemas dengan standar rapi.
+                Deep cleaning on-site untuk furniture, karpet, dan interior.
               </figcaption>
             </figure>
           </div>
         </section>
 
         <section className="section service-section" id="layanan">
-          <div className="section-heading">
+          <div className="section-heading service-heading">
             <div>
               <div className="section-kicker">Layanan</div>
-              <h2>Pilih perawatan sesuai jenis cucian.</h2>
+              <h2>Layanan unggulan untuk furniture, rumah, dan interior mobil.</h2>
             </div>
             <p>
-              Dari pakaian harian sampai item berukuran besar, semua masuk proses yang disesuaikan dengan bahan dan
-              tingkat kotor.
+              Seperti penyedia cleaning panggilan profesional lainnya, setiap layanan dibuat mudah dibaca: jenis item,
+              estimasi harga awal, manfaat utama, dan tombol booking langsung.
             </p>
           </div>
-          <div className="service-grid">
-            {services.map(({ icon: Icon, title, text }) => (
-              <article className="service-card" key={title}>
-                <span className="icon-box">
-                  <Icon size={24} />
-                </span>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </article>
-            ))}
+
+          <div className="service-card-grid">
+            {services.map((service) => {
+              const Icon = service.icon
+
+              return (
+                <article className="featured-service-card" key={service.title}>
+                  <figure>
+                    <img src={service.image} alt={`Ilustrasi ${service.title}`} />
+                    <span className="service-price-pill">{service.price}</span>
+                  </figure>
+                  <div className="featured-service-body">
+                    <span className="icon-box compact">
+                      <Icon size={20} />
+                    </span>
+                    <h3>{service.title}</h3>
+                    <p>{service.text}</p>
+                    <div className="service-benefit-tags" aria-label={`Keunggulan ${service.title}`}>
+                      {service.badges.map((badge) => (
+                        <span key={badge}>{badge}</span>
+                      ))}
+                    </div>
+                    <a className="service-book-link" href="https://wa.me/6281234567890" target="_blank" rel="noreferrer">
+                      Booking layanan
+                      <ArrowRight size={17} />
+                    </a>
+                  </div>
+                </article>
+              )
+            })}
           </div>
+          <p className="service-price-note">*Harga tergantung ukuran, bahan, kondisi noda, dan jarak lokasi.</p>
         </section>
 
         <section className="process-band">
           <div className="section process-heading">
             <div>
-              <div className="section-kicker">Alur pesanan</div>
-              <h2>Empat langkah sampai cucian kembali.</h2>
+              <div className="section-kicker">Alur booking</div>
+              <h2>Dari foto item sampai teknisi selesai bekerja.</h2>
             </div>
             <a className="text-link" href="#kontak">
               Atur jadwal
@@ -306,9 +379,12 @@ function App() {
           <div className="section-heading">
             <div>
               <div className="section-kicker">Harga</div>
-              <h2>Paket jelas untuk kebutuhan harian.</h2>
+              <h2>Paket awal untuk kebutuhan paling sering.</h2>
             </div>
-            <p>Harga bisa disesuaikan untuk karpet, gordyn, boneka besar, atau item dengan treatment khusus.</p>
+            <p>
+              Harga final mengikuti ukuran, bahan, tingkat noda, jumlah item, dan jarak lokasi. Kirim foto untuk
+              estimasi cepat.
+            </p>
           </div>
           <div className="pricing-grid">
             {prices.map((plan) => (
@@ -327,7 +403,7 @@ function App() {
                   ))}
                 </ul>
                 <a href="https://wa.me/6281234567890" target="_blank" rel="noreferrer">
-                  Pilih paket
+                  Cek estimasi
                   <ArrowRight size={18} />
                 </a>
               </article>
@@ -338,10 +414,10 @@ function App() {
         <section className="section area-section" id="area">
           <div>
             <div className="section-kicker">Area layanan</div>
-            <h2>Kurir kami menjangkau area timur Jakarta dan sekitarnya.</h2>
+            <h2>Teknisi kami siaga di beberapa titik Jakarta Timur.</h2>
             <p>
-              Jadwal pickup bisa diatur pagi, siang, atau sore. Untuk order kantor, kos, dan apartemen, admin dapat
-              menyiapkan jadwal rutin mingguan.
+              Cabang lapangan tersebar agar tim lebih cepat menjangkau rumah, apartemen, kantor, dan lokasi mobil Anda.
+              Jadwal dapat dipilih pagi, siang, atau sore.
             </p>
             <div className="area-tags">
               {branches.map((branch) => (
@@ -352,10 +428,10 @@ function App() {
               ))}
             </div>
           </div>
-          <div className="branch-map" aria-label="Peta enam cabang Rudi Laundry di Jakarta Timur">
+          <div className="branch-map" aria-label={`Peta enam base teknisi ${businessName} di Jakarta Timur`}>
             <div className="map-topbar">
               <span>Jakarta Timur</span>
-              <strong>6 Cabang</strong>
+              <strong>6 Base</strong>
             </div>
             <div className="map-canvas">
               <MapContainer
@@ -399,7 +475,7 @@ function App() {
           <div className="section-heading">
             <div>
               <div className="section-kicker">Testimonial</div>
-              <h2>Dipercaya pelanggan yang butuh hasil konsisten.</h2>
+              <h2>Dipercaya pelanggan yang butuh rumah lebih segar.</h2>
             </div>
             <div className="rating-pill">
               <Star size={18} fill="currentColor" />
@@ -443,10 +519,10 @@ function App() {
         <section className="contact-section" id="kontak">
           <div>
             <div className="section-kicker">Kontak</div>
-            <h2>Siap kosongkan keranjang cucian hari ini?</h2>
+            <h2>Siap jadwalkan cleaning panggilan hari ini?</h2>
             <p>
-              Kirim pesan sekarang untuk cek jadwal jemput terdekat. Admin akan membalas dengan estimasi, area, dan
-              pilihan paket yang paling pas.
+              Kirim foto kasur, sofa, jok mobil, karpet, atau area yang ingin dibersihkan. Admin akan memberi estimasi
+              dan slot teknisi terdekat.
             </p>
           </div>
           <div className="contact-actions">
@@ -456,7 +532,7 @@ function App() {
             </a>
             <a className="ghost-button dark" href="tel:+6281234567890">
               <Phone size={19} />
-              Telepon outlet
+              Telepon admin
             </a>
           </div>
         </section>
@@ -468,11 +544,11 @@ function App() {
             <Building2 size={21} />
           </span>
           <div>
-            <strong>Rudi Laundry</strong>
-            <p>Jl. Alternatif Cibubur, Bekasi, Indonesia</p>
+            <strong>{businessName}</strong>
+            <p>Cleaning service panggilan area Jakarta Timur</p>
           </div>
         </div>
-        <p>© 2026 Rudi Laundry. Fresh clothes, calm days.</p>
+        <p>(c) 2026 {businessName}. Clean surfaces, calmer spaces.</p>
       </footer>
     </div>
   )

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" role="img" aria-labelledby="title desc">
+  <title id="title">Ilustrasi cuci kasur</title>
+  <desc id="desc">Teknisi membersihkan kasur dengan alat ekstraksi.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="#e8fbff"/>
+      <stop offset="1" stop-color="#dff5ef"/>
+    </linearGradient>
+    <linearGradient id="teal" x1="0" x2="1">
+      <stop stop-color="#087284"/>
+      <stop offset="1" stop-color="#08a0a8"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="620" rx="36" fill="url(#bg)"/>
+  <circle cx="735" cy="115" r="72" fill="#ffcf54" opacity=".32"/>
+  <path d="M76 462c119-50 226-50 330-5 115 50 263 51 417-6v169H76z" fill="#bfe9e6" opacity=".65"/>
+  <rect x="128" y="215" width="574" height="230" rx="38" fill="#fff" stroke="#d7e8e8" stroke-width="8"/>
+  <path d="M161 266h508M161 322h508M161 378h508" stroke="#eef5f4" stroke-width="8"/>
+  <rect x="196" y="170" width="210" height="92" rx="30" fill="#fff8d7" stroke="#f6d977" stroke-width="7"/>
+  <rect x="434" y="168" width="210" height="94" rx="30" fill="#e6fbf7" stroke="#9bdad3" stroke-width="7"/>
+  <g transform="translate(620 142)">
+    <circle cx="56" cy="42" r="31" fill="#263b3f"/>
+    <path d="M21 115c11-51 81-52 94 0l19 78H2z" fill="url(#teal)"/>
+    <path d="M35 146l-42 69" stroke="#263b3f" stroke-width="18" stroke-linecap="round"/>
+    <path d="M93 148l60 46" stroke="#263b3f" stroke-width="18" stroke-linecap="round"/>
+    <path d="M29 238l-24 65M92 238l45 60" stroke="#263b3f" stroke-width="18" stroke-linecap="round"/>
+    <path d="M132 198l-96 82" stroke="#087284" stroke-width="20" stroke-linecap="round"/>
+    <rect x="16" y="265" width="90" height="58" rx="18" fill="#fff" stroke="#087284" stroke-width="9"/>
+  </g>
+  <g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".9">
+    <path d="M230 126c22-24 45-24 68 0"/>
+    <path d="M506 110c14-17 28-17 42 0"/>
+    <path d="M112 142c14-17 28-17 42 0"/>
+  </g>
+  <g fill="#fff" opacity=".9">
+    <circle cx="706" cy="410" r="11"/>
+    <circle cx="760" cy="384" r="8"/>
+    <circle cx="803" cy="423" r="14"/>
+  </g>
+</svg>

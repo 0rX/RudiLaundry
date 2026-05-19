@@ -138,8 +138,8 @@ nav a:hover {
   padding: clamp(96px, 13vw, 156px) clamp(18px, 5vw, 76px) 34px;
   color: #ffffff;
   background:
-    linear-gradient(90deg, rgba(10, 37, 35, 0.88), rgba(10, 37, 35, 0.58) 48%, rgba(10, 37, 35, 0.22)),
-    url('https://images.pexels.com/photos/7282437/pexels-photo-7282437.jpeg?auto=compress&cs=tinysrgb&w=1800') center / cover;
+    linear-gradient(90deg, rgba(7, 43, 50, 0.92), rgba(7, 43, 50, 0.68) 43%, rgba(7, 43, 50, 0.12) 72%),
+    url('./assets/hero-cleaning-cartoon.png') center / cover;
 }
 
 .hero-content {
@@ -299,7 +299,6 @@ footer p {
 }
 
 .guarantee-list h3,
-.service-card h3,
 .process-grid h3 {
   margin: 0 0 6px;
   color: var(--ink);
@@ -342,13 +341,17 @@ footer p {
   padding-top: 0;
 }
 
-.service-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+.service-heading {
+  margin-bottom: clamp(28px, 5vw, 56px);
 }
 
-.service-card,
+.service-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.featured-service-card,
 .price-card,
 .testimonial-grid article,
 .process-grid article {
@@ -357,8 +360,113 @@ footer p {
   background: #ffffff;
 }
 
-.service-card {
-  padding: 24px;
+.featured-service-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  overflow: hidden;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.featured-service-card:hover {
+  border-color: rgba(7, 100, 117, 0.28);
+  box-shadow: 0 18px 36px rgba(7, 100, 117, 0.22);
+  transform: translateY(-2px);
+}
+
+.featured-service-card figure {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  background: var(--mist);
+}
+
+.featured-service-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  transition: transform 420ms ease;
+}
+
+.featured-service-card:hover img {
+  transform: scale(1.035);
+}
+
+.service-price-pill {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  padding: 0 12px;
+  border-radius: 8px;
+  color: var(--ink);
+  background: var(--citrus);
+  box-shadow: 0 10px 24px rgba(16, 36, 33, 0.12);
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+.featured-service-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 22px;
+}
+
+.featured-service-body h3 {
+  margin: 18px 0 10px;
+  color: var(--ink);
+  font-size: clamp(1.22rem, 1.8vw, 1.55rem);
+  line-height: 1.12;
+}
+
+.featured-service-body p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.66;
+}
+
+.service-benefit-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.service-benefit-tags span {
+  display: inline-flex;
+  min-height: 30px;
+  align-items: center;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  background: #f8fcfb;
+  font-size: 0.8rem;
+  font-weight: 850;
+}
+
+.service-book-link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 22px;
+  color: var(--teal);
+  font-weight: 900;
+}
+
+.service-price-note {
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
 }
 
 .icon-box {
@@ -373,8 +481,18 @@ footer p {
   background: var(--mist);
 }
 
-.service-card p {
-  margin: 0;
+.icon-box.compact {
+  width: 42px;
+  height: 42px;
+  margin-bottom: 0;
+  transition:
+    color 160ms ease,
+    background 160ms ease;
+}
+
+.featured-service-card:hover .icon-box.compact {
+  color: var(--ink);
+  background: var(--citrus);
 }
 
 .process-band {
@@ -792,8 +910,8 @@ details p {
   border-radius: 8px;
   color: #ffffff;
   background:
-    linear-gradient(135deg, rgba(9, 88, 82, 0.96), rgba(10, 37, 35, 0.96)),
-    url('https://images.pexels.com/photos/4440571/pexels-photo-4440571.jpeg?auto=compress&cs=tinysrgb&w=1400') center / cover;
+    linear-gradient(135deg, rgba(7, 100, 117, 0.96), rgba(10, 39, 43, 0.96)),
+    url('https://images.pexels.com/photos/4108715/pexels-photo-4108715.jpeg?auto=compress&cs=tinysrgb&w=1400') center / cover;
 }
 
 .contact-section h2 {
@@ -856,10 +974,13 @@ footer > p {
     grid-template-columns: 1fr;
   }
 
-  .service-grid,
   .pricing-grid,
   .testimonial-grid,
   .process-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .service-card-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -902,11 +1023,15 @@ footer > p {
 
   .hero-panel,
   .stats-strip,
-  .service-grid,
+  .service-card-grid,
   .pricing-grid,
   .testimonial-grid,
   .process-grid {
     grid-template-columns: 1fr;
+  }
+
+  .featured-service-body {
+    padding: 20px;
   }
 
   .stats-strip div {
